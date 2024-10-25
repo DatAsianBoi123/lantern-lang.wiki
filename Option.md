@@ -1,6 +1,28 @@
-# Operators
+`Option`s are extremely powerful in `Lantern` and essentially replace traditional nulls found in other languages.
 
-The basic ones are obvious, but there are some special operators not found in other languages.
+`Option`s have 2 states, either `some` or `none`.
+A state of `some` means that it contains some value, while a state of `none` means it does not contain a value.
+
+`Option`s come with 2 methods, `is_some` and `is_none` which returns `true` if the `option` contains some value or contains no value, respectively.
+
+To create an option, either use the builtin function `some` or the builtin variable `none`.
+
+```la
+val some_10: option(num) = some(10)
+val none: option(any) = none
+```
+
+Notice how there is a specific `option` type, which means type-checking will not allow you use an `option(num)` as just a `num`.
+
+```la
+fun print_num(num: num) {
+    print(num)
+}
+
+print_num(some(10)) // this will produce an error!
+```
+
+In order to deal with this, special operators are used to manipulate `option`s.
 
 ## Pipe
 
@@ -21,6 +43,8 @@ except for the fact that in `Pipe Block` operations, the ok value can be accesse
 In the case of `option`s, the `in` variable is set to its `some` value.
 
 In the case of `result`s, the `in` variable is set to its `ok` value.
+
+Note that the block following the `Pipe Block` operator must return a value.
 
 **Syntax:** `<expr> |? <block>`
 
@@ -48,6 +72,8 @@ except for the fact that in `Coerce Block` operations, the error value can be ac
 In the case of `option`s, the `in` variable is set to `null`, since there is no value.
 
 In the case of `result`s, the `in` variable is set to its `err` value.
+
+Note that the block following the `Coerce Block` operator must return a value.
 
 **Syntax:** `<expr> ~? <block>`
 
